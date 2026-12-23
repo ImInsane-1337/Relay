@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Relay · Local sharing</title>
+<link rel="icon" href="/logo.svg">
+<link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+<header><nav><img src="/logo.svg" width="38" alt="">Relay <small id="status">Connecting…</small></nav></header>
+<main>
+<section><h1>Send something</h1>
+<p>Share with devices in this room.</p>
+<article>
+<div class="tabs"><button id="files" aria-pressed="true">Files</button><button id="texts" aria-pressed="false">Text or link</button></div>
+<input type="file" id="input" hidden>
+<button id="drop">
+<svg viewBox="0 0 170 130" width="164" aria-hidden="true">
+<defs><linearGradient id="a" x2=".2" y2="1"><stop stop-color="#aa99ff"/><stop offset="1" stop-color="#5941de"/></linearGradient></defs>
+<g transform="rotate(-8 80 70)"><path fill="#6045d9" d="M26 104V35Q26 25 36 25H64L75 36H134Q144 36 144 46V104Z"/>
+<g transform="rotate(18 90 60)"><rect x="57" y="12" width="77" height="87" rx="8" fill="#d4cbff"/><rect x="48" y="19" width="77" height="87" rx="8" fill="white"/><path d="M60 32H99M60 41H89" stroke="#cbc2ff" stroke-width="4" stroke-linecap="round"/></g>
+<path d="M20 61Q18 51 30 51H141Q153 51 151 62L145 103Q144 113 132 113H39Q28 113 27 103Z" fill="url(#a)"/>
+<path d="M86 96V69M74 81L86 69L98 81" stroke="white" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+<path fill="#8064ef" d="M19 11L22 20L31 23L22 26L19 35L16 26L7 23L16 20ZM151 3L153 10L160 12L153 14L151 21L149 14L142 12L149 10Z"/></svg>
+<strong id="filename">Drop a file here</strong><span id="hint">or click to browse · up to 256 MiB</span></button>
+<textarea id="note" hidden placeholder="Paste text or a link…" aria-label="Text or link" maxlength="16000"></textarea>
+<button id="send" class="primary" disabled>Choose a device</button>
+</article></section>
+<aside><h2>Devices <span id="count"></span></h2>
+<div id="peers"></div>
+<h2>Recent transfers <button id="clear" hidden>Clear</button></h2>
+<div id="history"></div></aside>
+</main>
+<footer>Relay &nbsp; / &nbsp; Local network only <span>Unencrypted HTTP · Use trusted Wi-Fi</span></footer>
+<dialog id="modal" aria-labelledby="title"><h2 id="title"></h2><strong id="item"></strong><p id="detail"></p>
+<progress id="bar" hidden max="1"></progress><textarea readonly hidden id="received" aria-label="Received text"></textarea>
+<a hidden id="save">Save file</a><button id="accept" class="primary">Accept</button><button id="cancel">Cancel</button></dialog>
+</html>

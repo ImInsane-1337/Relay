@@ -1,0 +1,9 @@
+bin/
+obj/
+.vs/
+.idea/
+*.user
+*.log
+node_modules/
+dist/
+.DS_Store

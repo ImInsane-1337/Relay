@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="280" viewBox="0 0 1120 280">
+<defs><linearGradient id="g" x2="1" y2=".35"><stop stop-color="#241952"/><stop offset="1" stop-color="#6948ef"/></linearGradient></defs>
+<rect width="1120" height="280" rx="26" fill="url(#g)"/>
+<g fill="none" stroke="#fff" opacity=".18" stroke-width="2"><circle cx="890" cy="140" r="115"/><circle cx="890" cy="140" r="165"/><circle cx="890" cy="140" r="215"/></g>
+<g fill="white" font-family="Segoe UI,Arial,sans-serif"><text x="70" y="139" font-size="92" font-weight="700" letter-spacing="-4">Relay</text><text x="76" y="198" font-size="29" fill="#e1dcff">Files, text and links over your Wi-Fi.</text></g>
+<g transform="translate(810 60) scale(3.333)"><rect width="48" height="48" rx="14" fill="white"/><path d="M10 19h26l-8-8M38 29H12l8 8" stroke="#6045ec" fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>
+</svg>
