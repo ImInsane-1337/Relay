@@ -1,0 +1,22 @@
+name: Предложить улучшение
+description: Расскажите, чего вам не хватает в Relay.
+labels: ["Улучшение"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Что вы хотите сделать?
+      description: Укажите устройства и опишите, на каком шаге возникла трудность.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: Что должно измениться?
+      description: Приведите пример того, как должна работать новая функция.
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Как вы решаете эту задачу сейчас?

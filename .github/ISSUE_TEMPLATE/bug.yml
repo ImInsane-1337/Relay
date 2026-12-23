@@ -1,0 +1,35 @@
+name: Сообщить об ошибке
+description: Опишите, как воспроизвести проблему в Relay.
+labels: ["Ошибка"]
+body:
+  - type: markdown
+    attributes:
+      value: Заявка будет общедоступной. Уберите ссылки приглашения, QR-коды, личные имена файлов и сетевые адреса.
+  - type: input
+    id: version
+    attributes:
+      label: Версия Relay или хеш коммита
+      placeholder: v1.1.0
+    validations:
+      required: true
+  - type: textarea
+    id: devices
+    attributes:
+      label: Устройства и браузеры
+      description: Укажите ОС сервера, способ запуска и версии браузеров отправителя и получателя.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Как воспроизвести ошибку?
+      description: Если передача не удалась, укажите тип и примерный размер файла.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Чего вы ожидали и что произошло?
+      description: Добавьте текст ошибки без личных данных.
+    validations:
+      required: true

@@ -12,7 +12,7 @@ async function run() {
         const link = await new Promise((resolve, reject) => {
             const timer = setTimeout(() => reject(Error('Startup timeout')), 20000);
             server.stdout.on('data', data => {
-                const match = data.toString().match(/Join Relay: (http:\S+)/);
+                const match = data.toString().match(/Ссылка Relay: (http:\S+)/);
                 if (match) { clearTimeout(timer); resolve(match[1]); }
             });
         });
@@ -24,7 +24,7 @@ async function run() {
             page.setDefaultTimeout(6000);
             page.on('pageerror', e => { throw e; });
             await page.goto(link);
-            await page.getByText(/Online/).waitFor();
+            await page.getByText(/В сети/).waitFor();
             assert(await page.evaluate(() => document.body.scrollWidth <= innerWidth));
         }
         const snap = async name => {
@@ -41,11 +41,11 @@ async function run() {
         await a.click('#files');
         await snap('start');
         const buffer = randomBytes(2097153);
-        await a.setInputFiles('#input',{name:'Summer photos.zip',mimeType:'application/zip',buffer});
+        await a.setInputFiles('#input',{name:'Летние фото.zip',mimeType:'application/zip',buffer});
         await snap('selected');
         await a.click('#send');
-        await b.getByText('Decline').tap();
-        await a.getByText('Transfer canceled').waitFor();
+        await b.getByText('Отклонить').tap();
+        await a.getByText('Передача отменена').waitFor();
         await a.click('#cancel');
         await a.locator('#send').evaluate(el => {el.click(); el.click();});
         await snap('waiting');
@@ -54,19 +54,48 @@ async function run() {
         const download = b.waitForEvent('download');
         await b.click('#save');
         const file = await download;
-        assert.equal(file.suggestedFilename(),'Summer photos.zip');
+        assert.equal(file.suggestedFilename(),'Летние фото.zip');
         assert(buffer.equals(fs.readFileSync(await file.path())));
         await snap('sent');
         await a.click('#cancel');
         await b.tap('#cancel');
         await snap('preview');
         await b.tap('#texts');
-        await b.fill('#note','Return trip');
+        await b.fill('#note','Обратная передача');
         await b.tap('#send');
         await a.click('#accept');
         await a.waitForSelector('#received');
-        assert.equal(await a.inputValue('#received'),'Return trip');
-        console.log('PASS desktop + mobile, text, reject/retry, binary equality, reverse send');
+        assert.equal(await a.inputValue('#received'),'Обратная передача');
+        await a.click('#cancel');
+        await b.tap('#cancel');
+
+        // A synthetic paste keeps the host clipboard untouched.
+        const png = await a.locator('#drop').screenshot();
+        const paste = () => a.evaluate(base64 => {
+            const data = new DataTransfer();
+            const bytes = Uint8Array.from(atob(base64), c => c.charCodeAt(0));
+            data.items.add(new File([bytes], 'screen.png', {type:'image/png'}));
+            return document.dispatchEvent(new ClipboardEvent('paste', {
+                clipboardData:data, bubbles:true, cancelable:true
+            }));
+        }, png.toString('base64'));
+        await a.click('#texts');
+        assert(await paste());
+        await a.click('#files');
+        assert.equal(await a.innerText('#filename'), 'Перетащите файл сюда');
+        assert.equal(await paste(), false);
+        assert.equal(await a.innerText('#filename'), 'screen.png');
+        assert.match(await a.innerText('#hint'), /КиБ/);
+        assert.equal(await b.locator('#modal').isVisible(), false);
+        await a.click('#send');
+        assert(await paste());
+        await b.tap('#accept');
+        const imageDownload = b.waitForEvent('download');
+        await b.click('#save');
+        const image = await imageDownload;
+        assert.equal(image.suggestedFilename(), 'screen.png');
+        assert(png.equals(fs.readFileSync(await image.path())));
+        console.log('Проверены передача между устройствами, отказ и повтор, совпадение файлов, текст и вставка изображения');
     } finally {
         server.kill();
         await browser?.close();

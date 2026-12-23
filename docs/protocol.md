@@ -1,38 +1,40 @@
-# Architecture and wire format
+# Архитектура и протокол
 
 ```mermaid
 sequenceDiagram
-    participant A as Sender
-    participant H as Relay host
-    participant B as Recipient
+    participant A as Отправитель
+    participant H as Сервер Relay
+    participant B as Получатель
     A->>H: offer
     H->>B: offer
     B->>H: accept
     H->>A: accept
-    loop Until declared size
-        A->>H: binary chunk
-        H->>B: binary chunk
+    loop До передачи всех байтов
+        A->>H: Блок данных
+        H->>B: Блок данных
         B->>H: ack
-        H->>A: ack or done
+        H->>A: ack или done
     end
     H->>B: done
 ```
 
-The desktop entry point starts RelayHost in-process. The console entry point prints join links. Both serve embedded HTML, CSS, JS and SVG over HTTP. The default listener binds all IPv4 interfaces on TCP 5278. The local flag binds loopback only.
+Окно Avalonia запускает RelayHost в том же процессе. Консольная версия выводит ссылки в терминал. Обе версии раздают встроенные HTML, CSS, JS и SVG по HTTP. По умолчанию сервер слушает все IPv4-интерфейсы на порту TCP 5278. Параметр `--local true` ограничивает доступ адресом 127.0.0.1.
 
 ## GET /socket
 
-Upgrade using a WebSocket with the matching HTTP Origin. Send UTF-8 JSON control messages. The first message must arrive within eight seconds.
+Установите WebSocket-соединение с заголовком Origin, соответствующим адресу сервера. Управляющие сообщения передаются в JSON с кодировкой UTF-8. Первое сообщение должно прийти за восемь секунд.
 
-| Direction | Example or meaning |
+| Направление | Пример или назначение |
 | --- | --- |
-| Client → server | `{"key":"<fragment without #>","name":"Phone 1234"}` |
-| Server → client | `{"type":"peers","self":"a","list":[{"id":"a","name":"Phone 1234"}]}` or `denied` |
-| Sender → server | `{"type":"offer","to":"b","name":"photo.jpg","size":12003,"text":false}` |
-| Server → recipient | Same offer with the sender's display name in `from` instead of `to` |
-| Recipient → server | `{"type":"accept"}` or `{"type":"cancel"}` |
-| Sender → server → recipient | Binary message of 1–65536 bytes, including for UTF-8 notes |
-| Recipient → server | `{"type":"ack"}` after buffering each message |
-| Server → client | `accept`, `ack`, `done`, `cancel` or `busy` in the JSON type field |
+| Клиент → сервер | `{"key":"<часть ссылки после #>","name":"Телефон 1234"}` |
+| Сервер → клиент | `{"type":"peers","self":"a","list":[{"id":"a","name":"Телефон 1234"}]}` или `denied` |
+| Отправитель → сервер | `{"type":"offer","to":"b","name":"фото.jpg","size":12003,"text":false}` |
+| Сервер → получатель | Запрос с именем отправителя в поле `from` вместо `to` |
+| Получатель → сервер | `{"type":"accept"}` или `{"type":"cancel"}` |
+| Отправитель → сервер → получатель | Двоичный блок длиной от 1 до 65 536 байт. Текст передаётся в UTF-8 |
+| Получатель → сервер | `{"type":"ack"}` после помещения блока в память |
+| Сервер → клиент | Поле `type` принимает значения `accept`, `ack`, `done`, `cancel` или `busy` |
 
-Sizes are bytes. Empty files complete at acceptance. The host reserves both participants during an offer. Either side can cancel. Disconnecting releases both reservations. Slow consumers have a bounded message queue. The host sees all content in transit. Invitation links are sensitive, including those printed in the console.
+Размеры указаны в байтах. Передача пустого файла завершается при подтверждении. Сервер резервирует обоих участников до завершения или отмены. Любая сторона может отменить передачу. При отключении сервер освобождает обоих участников. Очередь сообщений ограничена.
+
+Сервер видит содержимое передач. Не публикуйте ссылки приглашений, в том числе из консоли.

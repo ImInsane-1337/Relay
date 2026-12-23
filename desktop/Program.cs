@@ -21,7 +21,7 @@ class Launcher : Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var panel = new StackPanel { Margin = new Thickness(26), Spacing = 14 };
-            desktop.MainWindow = new Window { Title = "Relay", Width = 440, Height = 555, Content = panel,
+            desktop.MainWindow = new Window { Title = "Relay", Width = 440, Height = 590, Content = panel,
                 CanResize = false, WindowStartupLocation = WindowStartupLocation.CenterScreen };
             panel.Children.Add(new TextBlock { Text = "Relay", FontSize = 32, FontWeight = FontWeight.Bold });
             try
@@ -44,15 +44,15 @@ class Launcher : Application
                 }
                 addresses.SelectionChanged += (_, _) => Update();
                 Update();
-                panel.Children.Add(new TextBlock { Text = "Scan to join on the same trusted Wi-Fi. HTTP is unencrypted.",
+                panel.Children.Add(new TextBlock { Text = "Подключитесь к той же сети Wi-Fi и отсканируйте код. Данные передаются без шифрования.",
                     TextWrapping = TextWrapping.Wrap });
                 panel.Children.Add(addresses);
                 panel.Children.Add(qr);
-                var open = new Button { Content = "Open Relay in browser", HorizontalAlignment = HorizontalAlignment.Stretch };
+                var open = new Button { Content = "Открыть Relay в браузере", HorizontalAlignment = HorizontalAlignment.Stretch };
                 open.Click += (_, _) => Process.Start(new ProcessStartInfo(host.Links.Last()) { UseShellExecute = true });
                 panel.Children.Add(open);
                 panel.Children.Add(link);
-                panel.Children.Add(new TextBlock { Text = "Keep this window open while sharing." });
+                panel.Children.Add(new TextBlock { Text = "Оставьте окно открытым до конца передачи." });
             }
             catch (Exception ex)
             {

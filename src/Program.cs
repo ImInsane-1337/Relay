@@ -6,7 +6,7 @@ using System.Security.Cryptography;
 var host = new RelayHost(args);
 await host.App.StartAsync();
 foreach (var link in host.Links)
-    Console.WriteLine($"Join Relay: {link}");
+    Console.WriteLine($"Ссылка Relay: {link}");
 await host.App.WaitForShutdownAsync();
 
 public sealed class RelayHost
